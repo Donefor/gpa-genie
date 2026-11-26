@@ -85,11 +85,18 @@ const loadGoogleAnalytics = () => {
   script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
   document.head.appendChild(script);
 
-  const w = window as unknown as { dataLayer?: unknown[] };
-  w.dataLayer = w.dataLayer || [];
-  const gtag = (...args: unknown[]) => {
-    w.dataLayer!.push(args);
+  const w = window as unknown as {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
   };
+  w.dataLayer = w.dataLayer || [];
+  // gtag.js only acts on the `arguments` object. A rest-parameter array is
+  // silently ignored, which stopped every GA hit from 27 Aug 2026 onwards.
+  w.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    w.dataLayer!.push(arguments);
+  };
+  const gtag = w.gtag;
   gtag('js', new Date());
   gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true });
 };
