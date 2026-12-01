@@ -34,16 +34,6 @@ export const SiteFooter = () => (
                 Jonas Hoffmann Petersen
               </a>
             </li>
-            <li>
-              <a
-                href="https://www.linkedin.com/in/erik-m-%C3%A5str%C3%B6m-7b02a715b/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={linkClass}
-              >
-                Erik M. Åström
-              </a>
-            </li>
           </ul>
         </div>
 
